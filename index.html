@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Portal de Programas</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg,
+        #ff9a9e, #fad0c4, #fbc2eb,
+        #a1c4fd, #c2e9fb, #d4fc79, #96e6a1);
+      background-size: 500% 500%;
+      animation: fondoRGB 15s ease infinite;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    @keyframes fondoRGB {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff6a00, #ee0979, #00c6ff, #0072ff);
+      padding: 30px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+      letter-spacing: 2px;
+    }
+
+    .menu {
+      margin: 40px 0;
+    }
+
+    .menu button {
+      padding: 14px 28px;
+      margin: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 50px;
+      border: none;
+      color: white;
+      transition: all 0.4s ease;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+
+    .empleado { background: linear-gradient(45deg, #ff416c, #ff4b2b); }
+    .empleado:hover { background: linear-gradient(45deg, #d31027, #ea384d); transform: scale(1.1); }
+
+    .cuadro { background: linear-gradient(45deg, #36d1dc, #5b86e5); }
+    .cuadro:hover { background: linear-gradient(45deg, #1e3c72, #2a5298); transform: scale(1.1); }
+
+    .calculadora { background: linear-gradient(45deg, #11998e, #38ef7d); }
+    .calculadora:hover { background: linear-gradient(45deg, #0f9b0f, #00b09b); transform: scale(1.1); }
+
+    .inicio { background: linear-gradient(45deg, #f7971e, #ffd200); color: #2d3436; }
+    .inicio:hover { background: linear-gradient(45deg, #ff6a00, #ffcc70); transform: scale(1.1); }
+
+    .content-box {
+      background: rgba(255, 255, 255, 0.9);
+      margin: 0 auto;
+      padding: 40px;
+      width: 80%;
+      max-width: 650px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
+    }
+
+    .content-box p {
+      font-size: 20px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .contenedor {
+      margin: 40px auto;
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      background: white;
+      text-align: left;
+    }
+
+    table th, table td {
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    table th {
+      background: #0072ff;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌈 Portal de Programas 🌈</h1>
+  </header>
+
+  <div class="menu">
+    <button onclick="cargarPagina('nomina.html')" class="empleado">Empleado</button>
+    <button onclick="cargarPagina('cuadrado.html')" class="cuadro">Cuadro</button>
+    <button onclick="cargarPagina('calculadora.html')" class="calculadora">Calculadora</button>
+    <button onclick="cargarPagina('inicio.html')" class="inicio">Inicio</button>
+  </div>
+
+  
+  <div class="contenedor">
+    <table id="tabla">
+      <thead>
+        <tr>
+          <th>Contenido del Programa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Seleccione un programa para mostrar su contenido aquí.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    async function cargarPagina(pagina) {
+      try {
+        const response = await fetch(pagina);
+        const contenido = await response.text();
+
+        document.querySelector("#tabla tbody").innerHTML = `
+          <tr>
+            <td>${contenido}</td>
+          </tr>
+        `;
+      } catch (error) {
+        document.querySelector("#tabla tbody").innerHTML = `
+          <tr>
+            <td>Error al cargar el contenido: ${error}</td>
+          </tr>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
